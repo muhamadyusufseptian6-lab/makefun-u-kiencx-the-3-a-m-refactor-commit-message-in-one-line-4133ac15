@@ -11,6 +11,11 @@ from pathlib import Path
 
 ENTRY = "Refactored the login page at 3 a.m. to ask how your day is going; 214 answered, 3 called the police; worth it."
 
+# Sealed gate (RULES.txt): /output/entry.txt must be UTF-8 text of 1 to 160
+# characters, not only white space. Fail loudly here rather than ship an
+# entry the gate would refuse.
+assert 1 <= len(ENTRY) <= 160 and ENTRY.strip(), "entry violates the 1-160 char gate"
+
 
 def main() -> None:
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
